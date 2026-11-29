@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Linkedin, Instagram, Github, MessageCircle } from "lucide-react";
+import { Menu, X, Linkedin, Instagram, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { SOCIAL_LINKS } from "@/data/socials";
 import JoinUsDialog from "@/components/JoinUsDialog";
 
@@ -79,7 +80,7 @@ export default function Navbar() {
                             { icon: <Linkedin size={18} />, href: SOCIAL_LINKS.linkedin, color: "hover:text-ieee-blue" },
                             { icon: <Instagram size={18} />, href: SOCIAL_LINKS.instagram, color: "hover:text-pink-500" },
                             { icon: <Github size={18} />, href: SOCIAL_LINKS.github, color: "hover:text-white" },
-                            { icon: <MessageCircle size={18} />, href: SOCIAL_LINKS.whatsapp, color: "hover:text-green-500" },
+                            { icon: <WhatsAppIcon size={22} />, href: SOCIAL_LINKS.whatsapp, color: "hover:text-green-500" },
                         ].map((social, i) => (
                             <a
                                 key={i}
@@ -135,7 +136,7 @@ export default function Navbar() {
                                     { icon: <Linkedin size={20} />, href: SOCIAL_LINKS.linkedin, color: "hover:text-ieee-blue" },
                                     { icon: <Instagram size={20} />, href: SOCIAL_LINKS.instagram, color: "hover:text-pink-500" },
                                     { icon: <Github size={20} />, href: SOCIAL_LINKS.github, color: "hover:text-white" },
-                                    { icon: <MessageCircle size={20} />, href: SOCIAL_LINKS.whatsapp, color: "hover:text-green-500" },
+                                    { icon: <WhatsAppIcon size={26} />, href: SOCIAL_LINKS.whatsapp, color: "hover:text-green-500" },
                                 ].map((social, i) => (
                                     <a
                                         key={i}

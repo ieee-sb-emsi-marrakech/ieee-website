@@ -2,8 +2,9 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { teamByYear, DEFAULT_TEAM_YEAR } from "@/data/team";
 import { Card, CardContent } from "@/components/ui/card";
-import { Github, Linkedin, Instagram, Mail, MessageCircle } from "lucide-react";
+import { Github, Linkedin, Instagram, Mail } from "lucide-react";
 import { SOCIAL_LINKS } from "@/data/socials";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 export default function Team() {
     const INITIAL_COUNT = 5;
@@ -120,7 +121,7 @@ export default function Team() {
                                 { icon: <Linkedin size={24} />, href: SOCIAL_LINKS.linkedin, color: "hover:bg-ieee-blue/20 hover:text-ieee-blue hover:border-ieee-blue/40", label: "LinkedIn" },
                                 { icon: <Instagram size={24} />, href: SOCIAL_LINKS.instagram, color: "hover:bg-pink-500/20 hover:text-pink-500 hover:border-pink-500/40", label: "Instagram" },
                                 { icon: <Github size={24} />, href: SOCIAL_LINKS.github, color: "hover:bg-white/10 hover:text-white hover:border-white/30", label: "GitHub" },
-                                { icon: <MessageCircle size={24} />, href: SOCIAL_LINKS.whatsapp, color: "hover:bg-green-500/20 hover:text-green-500 hover:border-green-500/40", label: "WhatsApp Community" },
+                                { icon: <WhatsAppIcon size={28} />, href: SOCIAL_LINKS.whatsapp, color: "hover:bg-green-500/20 hover:text-green-500 hover:border-green-500/40", label: "WhatsApp Community" },
                             ].map((social, i) => (
                                 <a
                                     key={i}
