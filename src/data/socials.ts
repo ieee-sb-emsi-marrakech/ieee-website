@@ -21,6 +21,7 @@ export const SOCIAL_LINKS = {
     linkedin: "https://www.linkedin.com/company/ieee-sb-emsi-marrakech",
     instagram: "https://www.instagram.com/ieee.sb.emsi.marrakech",
     github: "https://github.com/ieee-sb-emsi-marrakech",
+    whatsapp: "https://chat.whatsapp.com/FMD3VPbrPclHCcQk764efm",
 } as const;
 
 /**
@@ -61,5 +62,10 @@ export const getSocialLinksArray = () => [
         name: "GitHub",
         url: SOCIAL_LINKS.github,
         platform: "github",
+    },
+    {
+        name: "WhatsApp Community",
+        url: SOCIAL_LINKS.whatsapp,
+        platform: "whatsapp",
     },
 ];

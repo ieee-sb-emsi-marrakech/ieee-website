@@ -1,4 +1,4 @@
-import { Github, Linkedin, Instagram, Mail } from "lucide-react";
+import { Github, Linkedin, Instagram, Mail, MessageCircle } from "lucide-react";
 import { SOCIAL_LINKS, getMailtoLink } from "@/data/socials";
 import { PrivacyPolicy, TermsOfService, CookiePolicy } from "./PolicyDialogs";
 
@@ -36,6 +36,7 @@ export default function Footer() {
                                 { icon: <Linkedin size={20} />, href: SOCIAL_LINKS.linkedin },
                                 { icon: <Instagram size={20} />, href: SOCIAL_LINKS.instagram },
                                 { icon: <Github size={20} />, href: SOCIAL_LINKS.github },
+                                { icon: <MessageCircle size={20} />, href: SOCIAL_LINKS.whatsapp },
                                 { icon: <Mail size={20} />, href: getMailtoLink() },
                             ].map((social, i) => (
                                 <a

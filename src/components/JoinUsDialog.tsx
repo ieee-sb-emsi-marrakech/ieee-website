@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Mail, User, Phone, Sparkles, Loader2, CheckCircle2 } from "lucide-react";
+import { X, Mail, User, Phone, Sparkles, Loader2, CheckCircle2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import ReCAPTCHA from "react-google-recaptcha";
+import { SOCIAL_LINKS } from "@/data/socials";
 
 interface JoinUsDialogProps {
     isOpen: boolean;
@@ -176,6 +177,15 @@ export default function JoinUsDialog({ isOpen, onClose }: JoinUsDialogProps) {
                                                     Join the world's largest technical professional organization!
                                                     Fill out the form below and we'll get back to you with membership details.
                                                 </p>
+                                                <a
+                                                    href={SOCIAL_LINKS.whatsapp}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="mt-4 inline-flex h-12 items-center gap-2 rounded-2xl border border-green-500/30 bg-green-500/10 px-5 font-bold text-green-400 transition-all hover:border-green-500/50 hover:bg-green-500/20"
+                                                >
+                                                    <MessageCircle size={20} />
+                                                    Join the WhatsApp Community
+                                                </a>
                                             </div>
 
                                             <form onSubmit={handleSubmit} className="space-y-6">

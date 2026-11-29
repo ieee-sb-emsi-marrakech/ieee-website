@@ -154,7 +154,7 @@ const team2026_2027: TeamMember[] = [
     },
     {
         name: "Abdellah ZAHID",
-        role: "IT and Website Assistant",
+        role: "IT and Website Manager",
         image: "/assets/team/2026-2027/abdellah_zahid.webp",
         links: {
             gmail: "zahid.abdellah01@gmail.com",
