@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Linkedin, Instagram, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { SOCIAL_LINKS } from "@/data/socials";
 import JoinUsDialog from "@/components/JoinUsDialog";
 
@@ -22,7 +23,7 @@ export default function Navbar() {
         { name: "About", href: "/#about" },
         { name: "Team", href: "/#team" },
         { name: "Events", href: "/#events" },
-        { name: "Cells", href: "/#cells" },
+        // { name: "Cells", href: "/#cells" },
         { name: "Awards", href: "/#awards" },
         { name: "Contact", href: "/#contact" },
     ];
@@ -79,12 +80,14 @@ export default function Navbar() {
                             { icon: <Linkedin size={18} />, href: SOCIAL_LINKS.linkedin, color: "hover:text-ieee-blue" },
                             { icon: <Instagram size={18} />, href: SOCIAL_LINKS.instagram, color: "hover:text-pink-500" },
                             { icon: <Github size={18} />, href: SOCIAL_LINKS.github, color: "hover:text-white" },
+                            { icon: <WhatsAppIcon size={22} />, href: SOCIAL_LINKS.whatsapp, color: "hover:text-green-500" },
                         ].map((social, i) => (
                             <a
                                 key={i}
                                 href={social.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                aria-label={i === 3 ? "WhatsApp Community" : undefined}
                                 className={`text-gray-500 ${social.color} transition-colors`}
                             >
                                 {social.icon}
@@ -133,12 +136,14 @@ export default function Navbar() {
                                     { icon: <Linkedin size={20} />, href: SOCIAL_LINKS.linkedin, color: "hover:text-ieee-blue" },
                                     { icon: <Instagram size={20} />, href: SOCIAL_LINKS.instagram, color: "hover:text-pink-500" },
                                     { icon: <Github size={20} />, href: SOCIAL_LINKS.github, color: "hover:text-white" },
+                                    { icon: <WhatsAppIcon size={26} />, href: SOCIAL_LINKS.whatsapp, color: "hover:text-green-500" },
                                 ].map((social, i) => (
                                     <a
                                         key={i}
                                         href={social.href}
                                         target="_blank"
                                         rel="noopener noreferrer"
+                                        aria-label={i === 3 ? "WhatsApp Community" : undefined}
                                         className={`w-12 h-12 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-gray-500 ${social.color} transition-colors`}
                                     >
                                         {social.icon}

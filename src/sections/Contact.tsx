@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, MapPin, Github, Linkedin, Instagram } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { CONTACT_EMAIL, SOCIAL_LINKS, getMailtoLink } from "@/data/socials";
 import ReCAPTCHA from "react-google-recaptcha";
 
@@ -158,6 +159,7 @@ export default function Contact() {
                                     { icon: <Linkedin size={22} />, color: "hover:bg-ieee-blue/20 hover:text-ieee-blue hover:border-ieee-blue/40", url: SOCIAL_LINKS.linkedin },
                                     { icon: <Instagram size={22} />, color: "hover:bg-pink-500/20 hover:text-pink-500 hover:border-pink-500/40", url: SOCIAL_LINKS.instagram },
                                     { icon: <Github size={22} />, color: "hover:bg-white/10 hover:text-white hover:border-white/30", url: SOCIAL_LINKS.github },
+                                    { icon: <WhatsAppIcon size={28} />, color: "hover:bg-green-500/20 hover:text-green-500 hover:border-green-500/40", url: SOCIAL_LINKS.whatsapp },
                                 ].map((social, i) => (
                                     <a
                                         key={i}
