@@ -36,11 +36,45 @@ export const DEFAULT_EVENT_YEAR: EventYear = "2026/2027";
 export const events: Event[] = [
     /* Upcoming Events */
 
-
-
-
-
-
+    /* Past Events - 2026/2027 */
+    {
+        id: "n8n-workshop",
+        title: "N8N Workshop",
+        description: "Discover workflow automation through practice: connect tools, automate repetitive tasks, and build your own workflows with n8n.",
+        date: "December 16, 2026",
+        image: "/assets/events/2026-2027/n8n/thumb.webp",
+        category: "Workshop",
+        type: "workshop",
+        location: "Room C, EMSI Targa",
+        isPast: true,
+        year: "2026/2027",
+        detailedDescription: "The N8N Workshop was a hands-on session introducing students to the power of workflow automation with n8n. Through live demonstrations and practical exercises, participants learned how to connect tools, automate repetitive tasks, and build their own workflows, with no programming experience required.",
+        speakers: [
+            {
+                name: "Abdellah ZAHID",
+                role: "IT & Website Manager at IEEE SB EMSI Marrakech"
+            }
+        ],
+        objectives: [
+            "Discover workflow automation with n8n",
+            "Learn how to connect different tools together",
+            "Automate repetitive tasks",
+            "Build your own workflows through hands-on exercises"
+        ],
+        tools: [
+            "n8n",
+            "Workflow Automation"
+        ],
+        media: [
+            { type: "image", url: "/assets/events/2026-2027/n8n/thumb.webp" },
+            { type: "image", url: "/assets/events/2026-2027/n8n/1.webp" },
+            { type: "image", url: "/assets/events/2026-2027/n8n/2.webp" },
+            { type: "image", url: "/assets/events/2026-2027/n8n/3.webp" },
+            { type: "image", url: "/assets/events/2026-2027/n8n/4.webp" },
+            { type: "image", url: "/assets/events/2026-2027/n8n/5.webp" },
+            { type: "image", url: "/assets/events/2026-2027/n8n/6.webp" },
+        ]
+    },
 
     /* Past Events - 2025/2026 */
     {

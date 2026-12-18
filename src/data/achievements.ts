@@ -40,6 +40,14 @@ export const achievements: Achievement[] = [
         image: "/assets/achievements/aui.webp",
     },
     {
+        prize: "2nd Place",
+        prizeRank: "2nd",
+        teamName: "BISARA",
+        competitionName: "CodeForce 2026 - Organized by Club Génie Informatique (CGI)",
+        institution: "ENSA Marrakech",
+        image: "/assets/achievements/codeforce_zahid.webp",
+    },
+    {
       prize: "3rd Place",
       prizeRank: "3rd",
       projectName: "NeuroDrive",
