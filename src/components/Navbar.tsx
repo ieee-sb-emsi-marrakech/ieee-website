@@ -15,7 +15,8 @@ export default function Navbar() {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 20);
         };
-        window.addEventListener("scroll", handleScroll);
+        handleScroll();
+        window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
@@ -30,7 +31,7 @@ export default function Navbar() {
 
     return (
         <nav
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-ieee-navy/80 backdrop-blur-md border-b border-ieee-gold/10 py-4" : "bg-transparent py-6"
+            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isMobileMenuOpen ? "bg-ieee-navy border-b border-ieee-gold/10 pt-4" : isScrolled ? "bg-ieee-navy/90 backdrop-blur-md border-b border-ieee-gold/10 py-4" : "bg-transparent py-6"
                 }`}
         >
             <div className="container px-4 mx-auto flex items-center justify-between">
@@ -50,7 +51,7 @@ export default function Navbar() {
                             src="/assets/logo.webp"
                             alt="IEEE EMSI Marrakech Logo"
                             loading="lazy"
-                            className="h-10 w-10 object-contain rounded-lg transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(255,184,28,0.4)]"
+                            className="h-10 w-10 object-contain rounded-lg transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]"
                         />
                     </div>
                     {/* Club Name */}
@@ -65,7 +66,7 @@ export default function Navbar() {
                 </a>
 
                 {/* Desktop Links */}
-                <div className="hidden md:flex items-center gap-8">
+                <div className="hidden lg:flex items-center gap-8">
                     {navLinks.map((link) => (
                         <a
                             key={link.name}
@@ -77,18 +78,18 @@ export default function Navbar() {
                     ))}
                     <div className="flex items-center gap-3 ml-2">
                         {[
-                            { icon: <Linkedin size={18} />, href: SOCIAL_LINKS.linkedin, color: "hover:text-ieee-blue" },
-                            { icon: <Instagram size={18} />, href: SOCIAL_LINKS.instagram, color: "hover:text-pink-500" },
-                            { icon: <Github size={18} />, href: SOCIAL_LINKS.github, color: "hover:text-white" },
-                            { icon: <WhatsAppIcon size={22} />, href: SOCIAL_LINKS.whatsapp, color: "hover:text-green-500" },
+                            { icon: <Linkedin size={18} />, href: SOCIAL_LINKS.linkedin, label: "LinkedIn", color: "hover:text-ieee-blue" },
+                            { icon: <Instagram size={18} />, href: SOCIAL_LINKS.instagram, label: "Instagram", color: "hover:text-pink-500" },
+                            { icon: <Github size={18} />, href: SOCIAL_LINKS.github, label: "GitHub", color: "hover:text-white" },
+                            { icon: <WhatsAppIcon size={22} />, href: SOCIAL_LINKS.whatsapp, label: "WhatsApp Community", color: "hover:text-green-500" },
                         ].map((social, i) => (
                             <a
                                 key={i}
                                 href={social.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                aria-label={i === 3 ? "WhatsApp Community" : undefined}
-                                className={`text-gray-500 ${social.color} transition-colors`}
+                                aria-label={social.label}
+                                className={`text-gray-400 ${social.color} transition-colors`}
                             >
                                 {social.icon}
                             </a>
@@ -104,7 +105,9 @@ export default function Navbar() {
 
                 {/* Mobile Toggle */}
                 <button
-                    className="md:hidden text-white"
+                    className="lg:hidden text-white rounded-lg"
+                    aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                    aria-expanded={isMobileMenuOpen}
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 >
                     {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
@@ -118,7 +121,7 @@ export default function Navbar() {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-ieee-navy border-t border-ieee-gold/10 overflow-hidden"
+                        className="lg:hidden bg-ieee-navy border-t border-ieee-gold/10 mt-4 max-h-[calc(100dvh-4.5rem)] overflow-y-auto"
                     >
                         <div className="container px-4 py-8 flex flex-col gap-6">
                             {navLinks.map((link) => (
@@ -133,18 +136,18 @@ export default function Navbar() {
                             ))}
                             <div className="flex gap-4 pt-4">
                                 {[
-                                    { icon: <Linkedin size={20} />, href: SOCIAL_LINKS.linkedin, color: "hover:text-ieee-blue" },
-                                    { icon: <Instagram size={20} />, href: SOCIAL_LINKS.instagram, color: "hover:text-pink-500" },
-                                    { icon: <Github size={20} />, href: SOCIAL_LINKS.github, color: "hover:text-white" },
-                                    { icon: <WhatsAppIcon size={26} />, href: SOCIAL_LINKS.whatsapp, color: "hover:text-green-500" },
+                                    { icon: <Linkedin size={20} />, href: SOCIAL_LINKS.linkedin, label: "LinkedIn", color: "hover:text-ieee-blue" },
+                                    { icon: <Instagram size={20} />, href: SOCIAL_LINKS.instagram, label: "Instagram", color: "hover:text-pink-500" },
+                                    { icon: <Github size={20} />, href: SOCIAL_LINKS.github, label: "GitHub", color: "hover:text-white" },
+                                    { icon: <WhatsAppIcon size={26} />, href: SOCIAL_LINKS.whatsapp, label: "WhatsApp Community", color: "hover:text-green-500" },
                                 ].map((social, i) => (
                                     <a
                                         key={i}
                                         href={social.href}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        aria-label={i === 3 ? "WhatsApp Community" : undefined}
-                                        className={`w-12 h-12 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-gray-500 ${social.color} transition-colors`}
+                                        aria-label={social.label}
+                                        className={`w-12 h-12 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-gray-400 ${social.color} transition-colors`}
                                     >
                                         {social.icon}
                                     </a>

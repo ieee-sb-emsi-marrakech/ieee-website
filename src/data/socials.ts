@@ -34,7 +34,7 @@ export const CONTACT_EMAIL = "ieee.sb.emsi.marrakech@gmail.com";
  */
 export const CONTACT_INFO: ContactInfo = {
     email: CONTACT_EMAIL,
-    location: "EMSI Targa, Marrakesh, Morocco",
+    location: "EMSI Targa, Marrakech, Morocco",
 };
 
 /**

@@ -1,5 +1,6 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import { lazy, Suspense, useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 import { Analytics } from "@vercel/analytics/react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -50,7 +51,7 @@ function HomePage() {
   }, [hash]);
 
   return (
-    <div className="min-h-screen bg-white selection:bg-primary/10 selection:text-primary">
+    <div className="min-h-screen bg-ieee-navy">
       <Navbar />
       <main>
         <Hero />
@@ -69,7 +70,7 @@ function HomePage() {
 
 function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -80,7 +81,7 @@ function App() {
         </Routes>
       </Suspense>
       <Analytics />
-    </>
+    </MotionConfig>
   );
 }
 

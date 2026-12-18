@@ -25,9 +25,9 @@ export default function AchievementCard({ achievement, index }: AchievementCardP
     const getAccentColor = () => {
         switch (achievement.prizeRank) {
             case "1st":
-                return "border-ieee-gold/30 hover:border-ieee-gold/60 hover:shadow-[0_0_30px_rgba(255,184,28,0.2)]";
+                return "border-ieee-gold/30 hover:border-ieee-gold/60 hover:shadow-[0_0_30px_rgba(212,175,55,0.2)]";
             case "Best Design":
-                return "border-ieee-gold/30 hover:border-ieee-gold/60 hover:shadow-[0_0_30px_rgba(255,184,28,0.2)]";
+                return "border-ieee-gold/30 hover:border-ieee-gold/60 hover:shadow-[0_0_30px_rgba(212,175,55,0.2)]";
             default:
                 return "border-ieee-blue/20 hover:border-ieee-blue/50 hover:shadow-[0_0_30px_rgba(0,122,204,0.15)]";
         }
@@ -40,7 +40,7 @@ export default function AchievementCard({ achievement, index }: AchievementCardP
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
         >
-            <Card className={`bg-ieee-navy border ${getAccentColor()} rounded-3xl h-full transition-all duration-300 group overflow-hidden`}>
+            <Card className={`bg-ieee-navy border ${getAccentColor()} shadow-soft rounded-3xl h-full transition-all duration-300 group overflow-hidden`}>
                 {/* Achievement Image */}
                 <div className="relative aspect-video bg-ieee-navy-light overflow-hidden">
                     <div className="absolute inset-0 flex items-center justify-center text-ieee-gold/10 font-bold text-4xl uppercase">
@@ -48,7 +48,7 @@ export default function AchievementCard({ achievement, index }: AchievementCardP
                     </div>
                     <img
                         src={achievement.image}
-                        alt={achievement.prize}
+                        alt={`${achievement.prize}, ${achievement.competitionName}`}
                         loading="lazy"
                         className="absolute inset-0 object-cover w-full h-full transition-transform duration-500 group-hover:scale-110 opacity-90 group-hover:opacity-100"
                         onError={(e) => {
@@ -57,12 +57,12 @@ export default function AchievementCard({ achievement, index }: AchievementCardP
                         }}
                     />
                     {/* Gradient overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-ieee-navy via-ieee-navy/50 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ieee-navy via-ieee-navy/10 to-transparent" />
                 </div>
 
-                <CardContent className="p-8">
+                <CardContent className="p-6 sm:p-8">
                     {/* Icon and Prize */}
-                    <div className="flex items-start gap-6 mb-6">
+                    <div className="flex items-start gap-5 mb-6">
                         <div className="p-4 bg-ieee-navy-light rounded-2xl border border-white/5 group-hover:border-ieee-gold/20 transition-all">
                             {getIcon()}
                         </div>
@@ -81,7 +81,7 @@ export default function AchievementCard({ achievement, index }: AchievementCardP
                     {/* Competition Details */}
                     <div className="space-y-3 border-t border-white/5 pt-6">
                         <div>
-                            <p className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] mb-1">
+                            <p className="text-[11px] font-bold text-gray-400 uppercase tracking-[0.15em] mb-1">
                                 Competition
                             </p>
                             <p className="text-white font-bold">
@@ -89,7 +89,7 @@ export default function AchievementCard({ achievement, index }: AchievementCardP
                             </p>
                         </div>
                         <div>
-                            <p className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] mb-1">
+                            <p className="text-[11px] font-bold text-gray-400 uppercase tracking-[0.15em] mb-1">
                                 Institution
                             </p>
                             <p className="text-ieee-blue font-semibold">
@@ -98,7 +98,7 @@ export default function AchievementCard({ achievement, index }: AchievementCardP
                         </div>
                         {achievement.year && (
                             <div>
-                                <p className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] mb-1">
+                                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-[0.15em] mb-1">
                                     Year
                                 </p>
                                 <p className="text-gray-400 font-medium">

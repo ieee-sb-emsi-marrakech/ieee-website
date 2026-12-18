@@ -22,8 +22,8 @@ export default function Achievements() {
                     transition={{ duration: 0.6 }}
                     className="text-center mb-20"
                 >
-                    <div className="inline-block mb-4">
-                        <span className="px-4 py-1.5 text-xs font-black uppercase tracking-[0.3em] text-ieee-gold bg-ieee-gold/10 border border-ieee-gold/20 rounded-full">
+                    <div className="mb-6">
+                        <span className="px-4 py-1.5 inline-block text-xs font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] text-ieee-gold bg-ieee-gold/10 border border-ieee-gold/20 rounded-full">
                             Excellence & Innovation
                         </span>
                     </div>
@@ -58,7 +58,7 @@ export default function Achievements() {
                     >
                         <Link
                             to="/achievements"
-                            className="group relative inline-flex px-8 py-3 font-bold text-white transition-all duration-300 bg-transparent border-2 border-ieee-gold rounded-full hover:bg-ieee-gold hover:text-ieee-navy overflow-hidden"
+                            className="group relative inline-flex px-6 sm:px-8 py-3 text-sm sm:text-base font-bold text-white transition-all duration-300 bg-transparent border-2 border-ieee-gold rounded-full hover:bg-ieee-gold hover:text-ieee-navy overflow-hidden"
                         >
                             <span className="relative z-10 flex items-center gap-2">
                                 Show All Awards & Achievements

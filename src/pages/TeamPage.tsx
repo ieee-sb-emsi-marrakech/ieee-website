@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { teamByYear, TEAM_YEARS, DEFAULT_TEAM_YEAR } from "@/data/team";
-import { Card, CardContent } from "@/components/ui/card";
-import { Github, Linkedin, Instagram, Mail, ArrowLeft, Users } from "lucide-react";
+import MemberCard from "@/components/MemberCard";
+import { ArrowLeft, Users } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import YearSelector from "@/components/YearSelector";
@@ -17,10 +17,10 @@ export default function TeamPage() {
     }, []);
 
     return (
-        <div className="min-h-screen bg-white selection:bg-primary/10 selection:text-primary">
+        <div className="min-h-screen bg-ieee-navy">
             <Navbar />
             <main className="pt-24 bg-ieee-navy min-h-screen">
-                <section className="py-12 md:py-24">
+                <section className="py-10 md:py-16">
                     <div className="container px-4 mx-auto">
                         <div className="mb-8">
                             <Link to="/#team" className="inline-flex items-center text-ieee-gold hover:text-white transition-colors">
@@ -61,52 +61,7 @@ export default function TeamPage() {
                                             animate={{ opacity: 1, scale: 1 }}
                                             transition={{ duration: 0.4, delay: index * 0.03 }}
                                         >
-                                            <Card className="overflow-hidden border-none bg-ieee-navy-light shadow-soft group transition-all hover:-translate-y-2 hover:shadow-gold-glow rounded-3xl h-full border border-transparent hover:border-ieee-gold/20">
-                                                <CardContent className="p-0">
-                                                    <div className="relative aspect-square overflow-hidden bg-ieee-navy">
-                                                        <div className="absolute inset-0 flex items-center justify-center text-ieee-gold/10 font-black text-6xl select-none">
-                                                            {member.name.charAt(0)}
-                                                        </div>
-                                                        <img
-                                                            src={member.image}
-                                                            alt={member.name}
-                                                            loading="lazy"
-                                                            className="absolute inset-0 object-cover w-full h-full transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100"
-                                                            onError={(e) => {
-                                                                e.currentTarget.style.display = 'none';
-                                                            }}
-                                                        />
-                                                        <div className="absolute inset-0 bg-gradient-to-t from-ieee-navy-light via-transparent to-transparent opacity-60" />
-                                                    </div>
-                                                    <div className="p-6 text-center">
-                                                        <h3 className="text-xl font-bold text-white mb-1 transition-colors group-hover:text-ieee-gold">{member.name}</h3>
-                                                        <p className="text-sm font-medium text-ieee-gold/80 mb-6 uppercase tracking-wider">{member.role}</p>
-
-                                                        <div className="flex justify-center gap-4">
-                                                            {member.links.gmail && (
-                                                                <a href={`mailto:${member.links.gmail}`} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-red-500/20 transition-all border border-white/5 hover:border-red-500/40">
-                                                                    <Mail className="w-5 h-5" />
-                                                                </a>
-                                                            )}
-                                                            {member.links.linkedin && member.links.linkedin !== "#" && (
-                                                                <a href={member.links.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-ieee-blue/20 transition-all border border-white/5 hover:border-ieee-blue/40">
-                                                                    <Linkedin className="w-5 h-5" />
-                                                                </a>
-                                                            )}
-                                                            {member.links.github && member.links.github !== "#" && (
-                                                                <a href={member.links.github} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all border border-white/5 hover:border-white/20">
-                                                                    <Github className="w-5 h-5" />
-                                                                </a>
-                                                            )}
-                                                            {member.links.instagram && member.links.instagram !== "#" && (
-                                                                <a href={member.links.instagram} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-pink-500/20 transition-all border border-white/5 hover:border-pink-500/40">
-                                                                    <Instagram className="w-5 h-5" />
-                                                                </a>
-                                                            )}
-                                                        </div>
-                                                    </div>
-                                                </CardContent>
-                                            </Card>
+                                            <MemberCard member={member} />
                                         </motion.div>
                                     ))}
                                 </motion.div>

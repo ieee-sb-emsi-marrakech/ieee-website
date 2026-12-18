@@ -1,10 +1,11 @@
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { supervisors } from '@/data/supervisors';
 import { Card, CardContent } from '@/components/ui/card';
 
 export default function Supervisors() {
+    const reduceMotion = useReducedMotion();
     const [emblaRef] = useEmblaCarousel(
         {
             loop: true,
@@ -12,7 +13,7 @@ export default function Supervisors() {
             slidesToScroll: 1,
             containScroll: 'trimSnaps'
         },
-        [Autoplay({ delay: 1500, stopOnInteraction: false, stopOnMouseEnter: true })]
+        reduceMotion ? [] : [Autoplay({ delay: 4000, stopOnInteraction: false, stopOnMouseEnter: true })]
     );
 
     return (
@@ -37,9 +38,9 @@ export default function Supervisors() {
                     <div className="flex -ml-4">
                         {supervisors.map((supervisor, index) => (
                             <div key={index} className="flex-[0_0_100%] min-w-0 pl-4 sm:flex-[0_0_50%] lg:flex-[0_0_33.333%] xl:flex-[0_0_25%]">
-                                <Card className="h-full border-none bg-ieee-navy-light/50 backdrop-blur-sm shadow-soft group transition-all hover:bg-ieee-navy-light rounded-3xl border border-transparent hover:border-ieee-gold/20 overflow-hidden">
-                                    <CardContent className="p-8 flex flex-col items-center text-center">
-                                        <div className="relative w-64 h-64 mb-8 rounded-3xl overflow-hidden bg-ieee-navy ring-4 ring-white/5 group-hover:ring-ieee-gold/30 transition-all shadow-2xl">
+                                <Card className="h-full bg-ieee-navy-light/50 shadow-soft group transition-all duration-300 hover:bg-ieee-navy-light rounded-3xl border border-white/5 hover:border-ieee-gold/30 overflow-hidden">
+                                    <CardContent className="p-6 sm:p-8 flex flex-col items-center text-center">
+                                        <div className="relative w-full max-w-64 aspect-square mb-6 rounded-3xl overflow-hidden bg-ieee-navy ring-4 ring-white/5 group-hover:ring-ieee-gold/30 transition-all shadow-2xl">
                                             {/* Initial fallback */}
                                             <div className="absolute inset-0 flex items-center justify-center text-ieee-gold/10 font-black text-4xl select-none">
                                                 {supervisor.name.charAt(0)}
@@ -55,8 +56,8 @@ export default function Supervisors() {
                                             />
                                         </div>
 
-                                        <h3 className="text-2xl font-bold text-ieee-gold mb-2">{supervisor.name}</h3>
-                                        <p className="text-sm font-semibold text-white/90 mb-1 leading-tight">{supervisor.title}</p>
+                                        <h3 className="text-xl font-bold text-ieee-gold mb-2 leading-snug">{supervisor.name}</h3>
+                                        <p className="text-sm font-semibold text-white/90 mb-2 leading-snug">{supervisor.title}</p>
                                         <p className="text-sm text-gray-400">{supervisor.role}</p>
                                     </CardContent>
                                 </Card>

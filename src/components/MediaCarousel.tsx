@@ -342,13 +342,15 @@ export default function MediaCarousel({ media }: MediaCarouselProps) {
             {media.length > 1 && (
                 <>
                     <button
-                        className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:bg-ieee-gold hover:text-ieee-navy"
+                        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-all z-10 hover:bg-ieee-gold hover:text-ieee-navy"
+                        aria-label="Previous media"
                         onClick={() => paginate(-1)}
                     >
                         <ChevronLeft className="w-6 h-6" />
                     </button>
                     <button
-                        className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:bg-ieee-gold hover:text-ieee-navy"
+                        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-all z-10 hover:bg-ieee-gold hover:text-ieee-navy"
+                        aria-label="Next media"
                         onClick={() => paginate(1)}
                     >
                         <ChevronRight className="w-6 h-6" />
@@ -362,6 +364,7 @@ export default function MediaCarousel({ media }: MediaCarouselProps) {
                     {media.map((_, index) => (
                         <button
                             key={index}
+                            aria-label={`Show media ${index + 1}`}
                             onClick={() => {
                                 setDirection(index > currentIndex ? 1 : -1);
                                 setCurrentIndex(index);

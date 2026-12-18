@@ -35,7 +35,7 @@ export const PrivacyPolicy = ({ trigger }: { trigger: React.ReactNode }) => (
         content={
             <div className="space-y-4 text-gray-300">
                 <p>
-                    As a student-led branch at EMSI Marrakesh, we value your trust. We only collect data that you voluntarily provide through our contact forms or event registrations.
+                    As a student-led branch at EMSI Marrakech, we value your trust. We only collect data that you voluntarily provide through our contact forms or event registrations.
                 </p>
                 <p>
                     This information (typically your name, email, and academic department) is used exclusively to:

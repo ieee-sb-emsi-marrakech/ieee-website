@@ -13,14 +13,14 @@ export default function AchievementsPage() {
     }, []);
 
     return (
-        <div className="min-h-screen bg-white selection:bg-primary/10 selection:text-primary">
+        <div className="min-h-screen bg-ieee-navy">
             <Navbar />
             <main className="pt-24 bg-ieee-navy min-h-screen relative overflow-hidden">
                 {/* Background glow effects */}
                 <div className="absolute top-1/4 right-0 w-96 h-96 bg-ieee-gold/5 blur-[120px] rounded-full" />
                 <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-ieee-blue/5 blur-[120px] rounded-full" />
 
-                <section className="py-12 md:py-24 relative z-10">
+                <section className="py-10 md:py-16 relative z-10">
                     <div className="container px-4 mx-auto">
                         <div className="mb-8 relative z-20">
                             <Link to="/#awards" className="inline-flex items-center text-ieee-gold hover:text-white transition-colors">
@@ -37,8 +37,8 @@ export default function AchievementsPage() {
                             transition={{ duration: 0.6 }}
                             className="text-center mb-20 relative z-20"
                         >
-                            <div className="inline-block mb-4">
-                                <span className="px-4 py-1.5 text-xs font-black uppercase tracking-[0.3em] text-ieee-gold bg-ieee-gold/10 border border-ieee-gold/20 rounded-full">
+                            <div className="mb-6">
+                                <span className="px-4 py-1.5 inline-block text-xs font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] text-ieee-gold bg-ieee-gold/10 border border-ieee-gold/20 rounded-full">
                                     Excellence & Innovation
                                 </span>
                             </div>

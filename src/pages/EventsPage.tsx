@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { events, EVENT_YEARS, DEFAULT_EVENT_YEAR } from "@/data/events";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
+import PastEventCard from "@/components/PastEventCard";
 import { Calendar, ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -28,14 +29,14 @@ export default function EventsPage() {
     };
 
     return (
-        <div className="min-h-screen bg-white selection:bg-primary/10 selection:text-primary">
+        <div className="min-h-screen bg-ieee-navy">
             <Navbar />
             <main className="pt-24 bg-ieee-navy min-h-screen relative overflow-hidden">
                 {/* Background glow effects */}
                 <div className="absolute top-1/4 left-0 w-96 h-96 bg-ieee-gold/5 blur-[120px] rounded-full" />
                 <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-ieee-blue/5 blur-[120px] rounded-full" />
 
-                <section className="py-12 md:py-24 relative z-10">
+                <section className="py-10 md:py-16 relative z-10">
                     <div className="container px-4 mx-auto">
                         <div className="mb-8 relative z-20">
                             <Link to="/#events" className="inline-flex items-center text-ieee-gold hover:text-white transition-colors">
@@ -142,22 +143,7 @@ export default function EventsPage() {
                                                 animate={{ opacity: 1, y: 0 }}
                                                 transition={{ duration: 0.4, delay: index * 0.05 }}
                                             >
-                                                <Card
-                                                    className="overflow-hidden border border-white/5 bg-ieee-navy rounded-3xl h-full hover:shadow-blue-glow hover:border-ieee-blue/20 transition-all group cursor-pointer"
-                                                    onClick={() => handleEventClick(event)}
-                                                >
-                                                    <div className="aspect-video bg-ieee-navy-light relative overflow-hidden">
-                                                        <img
-                                                            src={event.image}
-                                                            alt={event.title}
-                                                            className="absolute inset-0 object-cover w-full h-full transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100"
-                                                        />
-                                                    </div>
-                                                    <CardContent className="p-6">
-                                                        <h4 className="font-bold text-white truncate transition-colors group-hover:text-ieee-blue">{event.title}</h4>
-                                                        <p className="text-[10px] text-gray-500 mt-2 uppercase tracking-widest font-bold">{event.date}</p>
-                                                    </CardContent>
-                                                </Card>
+                                                <PastEventCard event={event} onSelect={handleEventClick} />
                                             </motion.div>
                                         ))}
                                     </motion.div>

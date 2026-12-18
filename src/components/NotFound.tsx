@@ -95,7 +95,7 @@ export default function NotFound() {
                         <Button
                             onClick={() => window.history.back()}
                             variant="outline"
-                            className="rounded-xl px-8 py-3 border-ieee-gold/50 text-ieee-gold hover:bg-ieee-gold/10 font-bold flex items-center gap-2 transition-all hover:scale-105"
+                            className="rounded-xl px-8 py-3 border-ieee-gold/50 bg-transparent text-ieee-gold hover:bg-ieee-gold/10 hover:text-ieee-gold font-bold flex items-center gap-2 transition-all hover:scale-105"
                         >
                             <ArrowLeft size={20} />
                             Go Back
@@ -109,7 +109,7 @@ export default function NotFound() {
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.6, delay: 1.2 }}
                     >
-                        <p className="text-gray-500 text-sm font-black uppercase tracking-[0.2em] mb-6">
+                        <p className="text-gray-400 text-sm font-black uppercase tracking-[0.2em] mb-6">
                             You might be looking for
                         </p>
                         <div className="flex flex-wrap justify-center gap-4">

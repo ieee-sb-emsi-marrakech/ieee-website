@@ -37,7 +37,7 @@ export function buildContactEmail(data: ContactData): string {
                 ⚡ IEEE Student Branch
               </h1>
               <p style="margin:6px 0 0; color:rgba(255,255,255,0.75); font-size:13px; letter-spacing:1px; text-transform:uppercase;">
-                EMSI Marrakesh - New Contact Message
+                EMSI Marrakech - New Contact Message
               </p>
             </td>
           </tr>

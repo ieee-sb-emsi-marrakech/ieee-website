@@ -101,7 +101,7 @@ export default function Contact() {
             <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-ieee-gold/5 blur-[120px] rounded-full" />
 
             <div className="container px-4 mx-auto relative z-10">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20">
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
@@ -112,30 +112,30 @@ export default function Contact() {
                             <span className="text-xs font-black text-ieee-gold uppercase tracking-[0.3em]">Contact Us</span>
                             <div className="h-[1px] w-12 bg-ieee-gold/40" />
                         </div>
-                        <h2 className="mb-6 text-4xl font-black tracking-tight text-white md:text-5xl leading-tight">
+                        <h2 className="mb-6 text-4xl font-bold tracking-tight text-white md:text-5xl leading-tight">
                             Get in <span className="text-ieee-gold">Touch</span>
                         </h2>
                         <p className="mb-12 text-lg text-gray-400 max-w-lg leading-relaxed font-medium">
                             Have questions or want to collaborate? Reach out to our team at IEEE S.B EMSI Marrakech!
                         </p>
 
-                        <div className="space-y-10">
-                            <div className="flex items-start gap-6 group">
+                        <div className="space-y-8">
+                            <div className="flex items-start gap-4 sm:gap-6 group">
                                 <div className="w-14 h-14 rounded-2xl bg-ieee-navy flex items-center justify-center text-ieee-gold shadow-soft border border-ieee-gold/10 group-hover:border-ieee-gold/40 transition-all shrink-0">
                                     <Mail className="w-6 h-6" />
                                 </div>
-                                <div>
+                                <div className="min-w-0">
                                     <h4 className="font-bold text-white mb-1 uppercase tracking-wider text-xs">Email</h4>
-                                    <a href={getMailtoLink()} className="text-gray-400 font-medium hover:text-ieee-gold transition-colors">{CONTACT_EMAIL}</a>
+                                    <a href={getMailtoLink()} className="text-sm sm:text-base text-gray-400 font-medium break-words hover:text-ieee-gold transition-colors">{CONTACT_EMAIL}</a>
                                 </div>
                             </div>
 
 
-                            <div className="flex items-start gap-6 group">
+                            <div className="flex items-start gap-4 sm:gap-6 group">
                                 <div className="w-14 h-14 rounded-2xl bg-ieee-navy flex items-center justify-center text-ieee-gold shadow-soft border border-ieee-gold/10 group-hover:border-ieee-gold/40 transition-all shrink-0">
                                     <MapPin className="w-6 h-6" />
                                 </div>
-                                <div>
+                                <div className="min-w-0">
                                     <h4 className="font-bold text-white mb-1 uppercase tracking-wider text-xs">Location</h4>
                                     <a
                                         href="https://maps.app.goo.gl/N2DmCdGhJKRhFwNq6"
@@ -143,7 +143,7 @@ export default function Contact() {
                                         rel="noopener noreferrer"
                                         className="text-gray-400 font-medium hover:text-ieee-gold transition-colors inline-flex items-center gap-2"
                                     >
-                                        EMSI Targa, Marrakesh, Morocco
+                                        EMSI Targa, Marrakech, Morocco
                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                                         </svg>
@@ -152,21 +152,22 @@ export default function Contact() {
                             </div>
                         </div>
 
-                        <div className="mt-16">
-                            <h4 className="font-bold text-white mb-6 uppercase tracking-[0.2em] text-[10px]">Follow Our Journey</h4>
+                        <div className="mt-12">
+                            <h4 className="font-bold text-white mb-6 uppercase tracking-[0.2em] text-xs">Follow Our Journey</h4>
                             <div className="flex gap-5">
                                 {[
-                                    { icon: <Linkedin size={22} />, color: "hover:bg-ieee-blue/20 hover:text-ieee-blue hover:border-ieee-blue/40", url: SOCIAL_LINKS.linkedin },
-                                    { icon: <Instagram size={22} />, color: "hover:bg-pink-500/20 hover:text-pink-500 hover:border-pink-500/40", url: SOCIAL_LINKS.instagram },
-                                    { icon: <Github size={22} />, color: "hover:bg-white/10 hover:text-white hover:border-white/30", url: SOCIAL_LINKS.github },
-                                    { icon: <WhatsAppIcon size={28} />, color: "hover:bg-green-500/20 hover:text-green-500 hover:border-green-500/40", url: SOCIAL_LINKS.whatsapp },
+                                    { icon: <Linkedin size={22} />, color: "hover:bg-ieee-blue/20 hover:text-ieee-blue hover:border-ieee-blue/40", url: SOCIAL_LINKS.linkedin, label: "LinkedIn" },
+                                    { icon: <Instagram size={22} />, color: "hover:bg-pink-500/20 hover:text-pink-500 hover:border-pink-500/40", url: SOCIAL_LINKS.instagram, label: "Instagram" },
+                                    { icon: <Github size={22} />, color: "hover:bg-white/10 hover:text-white hover:border-white/30", url: SOCIAL_LINKS.github, label: "GitHub" },
+                                    { icon: <WhatsAppIcon size={28} />, color: "hover:bg-green-500/20 hover:text-green-500 hover:border-green-500/40", url: SOCIAL_LINKS.whatsapp, label: "WhatsApp Community" },
                                 ].map((social, i) => (
                                     <a
                                         key={i}
                                         href={social.url}
+                                        aria-label={social.label}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className={`w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-gray-500 border border-white/5 transition-all shadow-soft backdrop-blur-sm ${social.color}`}
+                                        className={`w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-gray-400 border border-white/5 transition-all shadow-soft backdrop-blur-sm ${social.color}`}
                                     >
                                         {social.icon}
                                     </a>
@@ -181,40 +182,43 @@ export default function Contact() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
                     >
-                        <Card className="border border-white/5 bg-ieee-navy shadow-2xl rounded-[3rem] overflow-hidden p-2">
-                            <CardContent className="p-12 bg-ieee-navy-light/40 rounded-[2.5rem] border border-white/5 backdrop-blur-sm">
-                                <form className="space-y-8" onSubmit={handleSubmit}>
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <Card className="border border-white/5 bg-ieee-navy shadow-2xl rounded-[2rem] sm:rounded-[3rem] overflow-hidden p-2">
+                            <CardContent className="p-6 sm:p-10 xl:p-12 bg-ieee-navy-light/40 rounded-[1.5rem] sm:rounded-[2.5rem] border border-white/5 backdrop-blur-sm">
+                                <form className="space-y-6 sm:space-y-8" onSubmit={handleSubmit}>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
                                         <div className="space-y-3">
-                                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Full Name</label>
+                                            <label htmlFor="contact-name" className="text-[11px] font-bold text-gray-400 uppercase tracking-widest ml-1">Full Name</label>
                                             <Input
+                                                id="contact-name"
                                                 name="name"
                                                 value={formData.name}
                                                 onChange={handleInputChange}
                                                 placeholder="John Doe"
-                                                className="h-16 rounded-2xl bg-ieee-navy border-white/5 text-white placeholder:text-gray-600 focus-visible:ring-ieee-gold focus-visible:border-ieee-gold/50 transition-all"
+                                                className="h-14 px-5 rounded-2xl bg-ieee-navy border-white/10 text-white placeholder:text-gray-500 focus-visible:ring-ieee-gold focus-visible:border-ieee-gold/50 transition-all"
                                             />
                                         </div>
                                         <div className="space-y-3">
-                                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Email Address</label>
+                                            <label htmlFor="contact-email" className="text-[11px] font-bold text-gray-400 uppercase tracking-widest ml-1">Email Address</label>
                                             <Input
+                                                id="contact-email"
                                                 name="email"
                                                 type="email"
                                                 value={formData.email}
                                                 onChange={handleInputChange}
                                                 placeholder="john@example.com"
-                                                className="h-16 rounded-2xl bg-ieee-navy border-white/5 text-white placeholder:text-gray-600 focus-visible:ring-ieee-gold focus-visible:border-ieee-gold/50 transition-all"
+                                                className="h-14 px-5 rounded-2xl bg-ieee-navy border-white/10 text-white placeholder:text-gray-500 focus-visible:ring-ieee-gold focus-visible:border-ieee-gold/50 transition-all"
                                             />
                                         </div>
                                     </div>
                                     <div className="space-y-3">
-                                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Message</label>
+                                        <label htmlFor="contact-message" className="text-[11px] font-bold text-gray-400 uppercase tracking-widest ml-1">Message</label>
                                         <Textarea
+                                            id="contact-message"
                                             name="message"
                                             value={formData.message}
                                             onChange={handleInputChange}
                                             placeholder="How can we help you?"
-                                            className="min-h-[180px] rounded-2xl bg-ieee-navy border-white/5 text-white placeholder:text-gray-600 focus-visible:ring-ieee-gold focus-visible:border-ieee-gold/50 transition-all resize-none p-5"
+                                            className="min-h-[180px] rounded-2xl bg-ieee-navy border-white/10 text-white placeholder:text-gray-500 focus-visible:ring-ieee-gold focus-visible:border-ieee-gold/50 transition-all resize-none p-5"
                                         />
                                     </div>
 
@@ -249,7 +253,7 @@ export default function Contact() {
                                     <Button
                                         type="submit"
                                         disabled={isSubmitting || !recaptchaToken}
-                                        className="w-full h-16 text-lg font-black rounded-2xl bg-ieee-gold text-ieee-navy hover:bg-white transition-all shadow-gold uppercase tracking-[0.2em] disabled:opacity-30 disabled:cursor-not-allowed group"
+                                        className="w-full h-14 text-base font-black rounded-2xl bg-ieee-gold text-ieee-navy hover:bg-white transition-all shadow-gold uppercase tracking-[0.15em] disabled:opacity-50 disabled:cursor-not-allowed group"
                                     >
                                         {isSubmitting ? 'Sending...' : 'Send Message'}
                                     </Button>

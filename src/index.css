@@ -47,7 +47,21 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-ieee-navy text-foreground antialiased;
+  }
+
+  /* Avoid single-word last lines in headings and paragraphs */
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-ieee-gold;
   }
 
   ::selection {
@@ -56,7 +70,22 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-blob {
+    animation: none;
+  }
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
 }
 
 /* Custom Utilities */

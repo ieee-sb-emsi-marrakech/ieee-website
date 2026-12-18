@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { events } from "@/data/events";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
+import PastEventCard from "@/components/PastEventCard";
 import { Calendar, MapPin } from "lucide-react";
 import EventModal from "@/components/EventModal";
 import type { Event } from "@/data/events";
@@ -27,7 +28,7 @@ export default function Events() {
             <div className="absolute bottom-1/4 right-0 w-64 h-64 bg-ieee-blue/5 blur-[100px] rounded-full" />
 
             <div className="container px-4 mx-auto relative z-10">
-                <div className="text-center mb-20">
+                <div className="text-center mb-14">
                     <h2 className="mb-4 text-4xl font-bold tracking-tight text-white md:text-5xl">
                         Our <span className="text-ieee-gold">Events</span>
                     </h2>
@@ -98,7 +99,7 @@ export default function Events() {
 
                 {/* Past Events Gallery */}
                 <div>
-                    <div className="text-center mb-16">
+                    <div className="text-center mb-12">
                         <h3 className="mb-4 text-3xl font-bold tracking-tight text-white md:text-4xl">
                             Past <span className="text-ieee-gold">Moments</span>
                         </h3>
@@ -116,29 +117,7 @@ export default function Events() {
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.4, delay: index * 0.05 }}
                             >
-                                <Card
-                                    className="overflow-hidden border border-white/5 bg-ieee-navy rounded-3xl h-full hover:shadow-blue-glow hover:border-ieee-blue/20 transition-all group cursor-pointer"
-                                    onClick={() => handleEventClick(event)}
-                                >
-                                    <div className="aspect-video bg-ieee-navy-light relative overflow-hidden">
-                                        <div className="absolute inset-0 flex items-center justify-center opacity-10">
-                                            <Calendar size={48} className="text-white" />
-                                        </div>
-                                        <img
-                                            src={event.image}
-                                            alt={event.title}
-                                            loading="lazy"
-                                            className="absolute inset-0 object-cover w-full h-full transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100"
-                                            onError={(e) => {
-                                                e.currentTarget.style.display = 'none';
-                                            }}
-                                        />
-                                    </div>
-                                    <CardContent className="p-6">
-                                        <h5 className="font-bold text-white truncate transition-colors group-hover:text-ieee-blue">{event.title}</h5>
-                                        <p className="text-[10px] text-gray-500 mt-2 uppercase tracking-widest font-bold">{event.date}</p>
-                                    </CardContent>
-                                </Card>
+                                <PastEventCard event={event} onSelect={handleEventClick} />
                             </motion.div>
                         ))}
                     </div>

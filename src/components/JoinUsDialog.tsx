@@ -123,7 +123,7 @@ export default function JoinUsDialog({ isOpen, onClose }: JoinUsDialogProps) {
                             className="bg-ieee-navy-light border border-ieee-gold/20 rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
                         >
                             {/* Header */}
-                            <div className="sticky top-0 bg-ieee-navy-light border-b border-white/5 p-6 flex items-center justify-between">
+                            <div className="sticky top-0 z-10 bg-ieee-navy-light border-b border-white/5 p-6 flex items-center justify-between">
                                 <div className="flex items-center gap-3">
                                     <div className="w-12 h-12 rounded-2xl bg-ieee-gold/10 flex items-center justify-center border border-ieee-gold/20">
                                         <Sparkles className="w-6 h-6 text-ieee-gold" />
@@ -135,6 +135,7 @@ export default function JoinUsDialog({ isOpen, onClose }: JoinUsDialogProps) {
                                 </div>
                                 <button
                                     onClick={handleClose}
+                                    aria-label="Close"
                                     className="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all border border-white/5"
                                 >
                                     <X size={20} />
@@ -182,7 +183,7 @@ export default function JoinUsDialog({ isOpen, onClose }: JoinUsDialogProps) {
                                                     href={SOCIAL_LINKS.whatsapp}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="mt-4 inline-flex h-12 items-center gap-2 rounded-2xl border border-green-500/30 bg-green-500/10 px-5 font-bold text-green-400 transition-all hover:border-green-500/50 hover:bg-green-500/20"
+                                                    className="mt-4 inline-flex h-12 items-center gap-2 whitespace-nowrap text-sm sm:text-base rounded-2xl border border-green-500/30 bg-green-500/10 px-5 font-bold text-green-400 transition-all hover:border-green-500/50 hover:bg-green-500/20"
                                                 >
                                                     <WhatsAppIcon size={24} />
                                                     Join the WhatsApp Community
@@ -192,7 +193,7 @@ export default function JoinUsDialog({ isOpen, onClose }: JoinUsDialogProps) {
                                             <form onSubmit={handleSubmit} className="space-y-6">
                                                 {/* Name */}
                                                 <div className="space-y-2">
-                                                    <label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1 flex items-center gap-2">
+                                                    <label htmlFor="join-name" className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1 flex items-center gap-2">
                                                         <User size={14} />
                                                         Full Name
                                                     </label>
@@ -200,16 +201,17 @@ export default function JoinUsDialog({ isOpen, onClose }: JoinUsDialogProps) {
                                                         required
                                                         type="text"
                                                         placeholder="John Doe"
+                                                        id="join-name"
                                                         value={formData.name}
                                                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                                         disabled={isSubmitting}
-                                                        className="h-14 rounded-2xl bg-ieee-navy border-white/5 text-white placeholder:text-gray-600 focus-visible:ring-ieee-gold focus-visible:border-ieee-gold/50 transition-all disabled:opacity-50"
+                                                        className="h-14 rounded-2xl bg-ieee-navy border-white/10 text-white placeholder:text-gray-500 focus-visible:ring-ieee-gold focus-visible:border-ieee-gold/50 transition-all disabled:opacity-50"
                                                     />
                                                 </div>
 
                                                 {/* Email */}
                                                 <div className="space-y-2">
-                                                    <label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1 flex items-center gap-2">
+                                                    <label htmlFor="join-email" className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1 flex items-center gap-2">
                                                         <Mail size={14} />
                                                         Email Address
                                                     </label>
@@ -217,16 +219,17 @@ export default function JoinUsDialog({ isOpen, onClose }: JoinUsDialogProps) {
                                                         required
                                                         type="email"
                                                         placeholder="john@example.com"
+                                                        id="join-email"
                                                         value={formData.email}
                                                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                                         disabled={isSubmitting}
-                                                        className="h-14 rounded-2xl bg-ieee-navy border-white/5 text-white placeholder:text-gray-600 focus-visible:ring-ieee-gold focus-visible:border-ieee-gold/50 transition-all disabled:opacity-50"
+                                                        className="h-14 rounded-2xl bg-ieee-navy border-white/10 text-white placeholder:text-gray-500 focus-visible:ring-ieee-gold focus-visible:border-ieee-gold/50 transition-all disabled:opacity-50"
                                                     />
                                                 </div>
 
                                                 {/* Phone */}
                                                 <div className="space-y-2">
-                                                    <label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1 flex items-center gap-2">
+                                                    <label htmlFor="join-phone" className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1 flex items-center gap-2">
                                                         <Phone size={14} />
                                                         Phone Number
                                                     </label>
@@ -234,24 +237,26 @@ export default function JoinUsDialog({ isOpen, onClose }: JoinUsDialogProps) {
                                                         required
                                                         type="tel"
                                                         placeholder="+212 600-000000"
+                                                        id="join-phone"
                                                         value={formData.phone}
                                                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                                                         disabled={isSubmitting}
-                                                        className="h-14 rounded-2xl bg-ieee-navy border-white/5 text-white placeholder:text-gray-600 focus-visible:ring-ieee-gold focus-visible:border-ieee-gold/50 transition-all disabled:opacity-50"
+                                                        className="h-14 rounded-2xl bg-ieee-navy border-white/10 text-white placeholder:text-gray-500 focus-visible:ring-ieee-gold focus-visible:border-ieee-gold/50 transition-all disabled:opacity-50"
                                                     />
                                                 </div>
 
                                                 {/* Interests */}
                                                 <div className="space-y-2">
-                                                    <label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">
+                                                    <label htmlFor="join-interests" className="block text-xs font-black text-gray-400 uppercase tracking-widest ml-1">
                                                         Why do you want to join? (Optional)
                                                     </label>
                                                     <Textarea
                                                         placeholder="Tell us about your interests and what you hope to gain from IEEE membership..."
+                                                        id="join-interests"
                                                         value={formData.interests}
                                                         onChange={(e) => setFormData({ ...formData, interests: e.target.value })}
                                                         disabled={isSubmitting}
-                                                        className="min-h-[120px] rounded-2xl bg-ieee-navy border-white/5 text-white placeholder:text-gray-600 focus-visible:ring-ieee-gold focus-visible:border-ieee-gold/50 transition-all resize-none p-4 disabled:opacity-50"
+                                                        className="min-h-[120px] rounded-2xl bg-ieee-navy border-white/10 text-white placeholder:text-gray-500 focus-visible:ring-ieee-gold focus-visible:border-ieee-gold/50 transition-all resize-none p-4 disabled:opacity-50"
                                                     />
                                                 </div>
 
@@ -282,20 +287,20 @@ export default function JoinUsDialog({ isOpen, onClose }: JoinUsDialogProps) {
                                                 )}
 
                                                 {/* Submit Button */}
-                                                <div className="flex gap-4 pt-4">
+                                                <div className="flex flex-col-reverse sm:flex-row gap-3 sm:gap-4 pt-4">
                                                     <Button
                                                         type="button"
                                                         onClick={handleClose}
                                                         variant="outline"
                                                         disabled={isSubmitting}
-                                                        className="flex-1 h-14 rounded-2xl border-2 border-white/10 text-gray-300 hover:bg-white/5 hover:border-white/20 transition-all disabled:opacity-50"
+                                                        className="w-full sm:flex-1 h-14 rounded-2xl border-2 border-white/10 bg-transparent text-gray-300 hover:bg-white/5 hover:text-white hover:border-white/20 transition-all disabled:opacity-50"
                                                     >
                                                         Cancel
                                                     </Button>
                                                     <Button
                                                         type="submit"
                                                         disabled={!recaptchaToken || isSubmitting}
-                                                        className="flex-1 h-14 rounded-2xl bg-ieee-gold text-ieee-navy hover:bg-white transition-all shadow-gold font-black uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed group"
+                                                        className="w-full sm:flex-1 h-14 rounded-2xl bg-ieee-gold text-ieee-navy hover:bg-white transition-all shadow-gold font-black uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed group"
                                                     >
                                                         {isSubmitting ? (
                                                             <span className="flex items-center gap-2">
