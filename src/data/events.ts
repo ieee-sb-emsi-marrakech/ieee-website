@@ -35,6 +35,29 @@ export const DEFAULT_EVENT_YEAR: EventYear = "2026/2027";
 
 export const events: Event[] = [
     /* Upcoming Events */
+    {
+        id: "vision-ai-27",
+        title: "Vision AI Competition 2027 2nd Edition",
+        description: "A competition that offers the perfect opportunity to showcase your project and contribute to the development of intelligent technologies for a sustainable and inclusive future.",
+        date: "Feb 20, 2027",
+        image: "/assets/events/2026-2027/vision_ai/thumb.webp",
+        category: "Competition",
+        type: "competition",
+        location: "EMSI Marrakesh",
+        isPast: false,
+        year: "2026/2027",
+        detailedDescription: "IEEE Student Branch EMSI Marrakech presents the 2nd edition of the Vision AI Competition, themed Smart Tourism and Mobility. Whether you're a beginner or experienced, join solo or in a team of up to 5 and turn your idea into a working app or prototype powered by AI. On February 20, you'll pitch your project, demo it live and answer the jury's questions, with three winning teams to be awarded. Register and submit your project document by February 10, 2027.",
+        objectives: [
+            "Use AI to solve real tourism and mobility challenges",
+            "Turn ideas into working apps or prototypes",
+            "Build teamwork, communication and pitching skills",
+            "Connect with students and AI enthusiasts from all backgrounds"
+        ],
+        media: [
+            { type: "image", url: "/assets/events/2026-2027/vision_ai/thumb.webp" },
+        ],
+        registrationLink: "https://docs.google.com/forms/d/e/1FAIpQLSeo-KdMG7hpzoCQRWOLgwxNOBRy2uAfwGRZTnA7AtIKDv_3fA/viewform?usp=preview",
+    },
 
     /* Past Events - 2026/2027 */
     {
@@ -335,8 +358,8 @@ export const events: Event[] = [
         ]
     },
     {
-        id: "vision-ai",
-        title: "Vision AI Competition",
+        id: "vision-ai-26",
+        title: "Vision AI Competition 2026 1st Edition",
         description: "A competition showcasing innovative AI projects and solutions.",
         date: "February 14, 2026",
         image: "/assets/events/2025-2026/vision_ai/thumb.webp",
