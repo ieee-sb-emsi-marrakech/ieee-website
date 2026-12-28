@@ -75,6 +75,122 @@ export const events: Event[] = [
             { type: "image", url: "/assets/events/2026-2027/n8n/6.webp" },
         ]
     },
+    {
+        id: "first-medical-aid-training",
+        title: "First Medical Aid Training",
+        description: "A practical training on first aid gestures and how to react effectively in an emergency. Learn, act and save lives.",
+        date: "December 9, 2026",
+        image: "/assets/events/2026-2027/first_aid/thumb.webp",
+        category: "Workshop",
+        type: "workshop",
+        location: "Amphi EMSI Targa",
+        isPast: true,
+        year: "2026/2027",
+        detailedDescription: "The First Medical Aid Training was a practical session organized at EMSI Marrakech by IEEE SB EMSI Marrakech in collaboration with Bahja Association. Participants discovered essential first aid gestures and learned how to react calmly and effectively in an emergency, with the goal of being able to help when it matters most.",
+        speakers: [
+            {
+                name: "Bahja Association",
+                role: "Partner association, first aid trainers"
+            }
+        ],
+        objectives: [
+            "Discover the essential first aid gestures",
+            "Learn how to react calmly and effectively in an emergency",
+            "Practice first aid techniques through hands-on exercises",
+            "Raise awareness about the importance of acting quickly to save lives"
+        ],
+        tools: [
+            "First Aid",
+            "Emergency Response"
+        ],
+        media: [
+            { type: "image", url: "/assets/events/2026-2027/first_aid/thumb.webp" },
+            { type: "image", url: "/assets/events/2026-2027/first_aid/1.webp" },
+            { type: "image", url: "/assets/events/2026-2027/first_aid/2.webp" },
+            { type: "image", url: "/assets/events/2026-2027/first_aid/3.webp" },
+            { type: "image", url: "/assets/events/2026-2027/first_aid/4.webp" },
+            { type: "image", url: "/assets/events/2026-2027/first_aid/5.webp" },
+            { type: "image", url: "/assets/events/2026-2027/first_aid/6.webp" },
+            { type: "image", url: "/assets/events/2026-2027/first_aid/7.webp" },
+            { type: "image", url: "/assets/events/2026-2027/first_aid/8.webp" },
+            { type: "image", url: "/assets/events/2026-2027/first_aid/9.webp" },
+            { type: "image", url: "/assets/events/2026-2027/first_aid/10.webp" },
+        ]
+    },
+    {
+        id: "ai-workshop",
+        title: "AI Workshop",
+        description: "A two-session workshop on AI, from neural network fundamentals to the architecture of modern AI systems: LLMs, RAG, agents and MCP.",
+        date: "November 25 & December 5, 2026",
+        image: "/assets/events/2026-2027/ai_workshop/thumb.webp",
+        category: "Workshop",
+        type: "workshop",
+        location: "Room C, EMSI Targa (Session 1) · Online on Discord (Session 2)",
+        isPast: true,
+        year: "2026/2027",
+        detailedDescription: "The AI Workshop was a two-session program led by Rayan HADDI. Session 1, \"Découvrir, comprendre et explorer l'IA\", introduced the fundamentals of artificial intelligence and neural networks through a visual and interactive approach, with a practical demonstration and a code-along on Google Colab. Session 2, held online on Discord, approached AI as a system design problem: behind every AI assistant lies a complete architecture. Through a concrete use case and a live demo, participants explored LLMs, RAG, embeddings, agents, MCP and multi-agent orchestration. No math background was required, only curiosity.",
+        speakers: [
+            {
+                name: "Rayan HADDI",
+                role: "IT & Website Manager at IEEE SB EMSI Marrakech"
+            }
+        ],
+        objectives: [
+            "Discover and understand the fundamentals of artificial intelligence",
+            "Explore neural networks through a visual and interactive approach",
+            "Experiment hands-on with a code-along on Google Colab",
+            "Understand the key components of a modern AI system",
+            "Discover how LLMs, RAG, embeddings, agents and MCP work together",
+            "Learn how multi-agent systems are orchestrated through a real use case and a live demo"
+        ],
+        tools: [
+            "Neural Networks",
+            "Google Colab",
+            "LLMs",
+            "RAG",
+            "Embeddings",
+            "AI Agents",
+            "MCP",
+            "Multi-Agent Orchestration"
+        ],
+        media: [
+            { type: "image", url: "/assets/events/2026-2027/ai_workshop/thumb.webp" },
+            { type: "image", url: "/assets/events/2026-2027/ai_workshop/1.webp" },
+            { type: "image", url: "/assets/events/2026-2027/ai_workshop/2.webp" },
+            { type: "image", url: "/assets/events/2026-2027/ai_workshop/3.webp" },
+            { type: "image", url: "/assets/events/2026-2027/ai_workshop/4.webp" }
+        ]
+    },
+    {
+        id: "initiation-entrepreneuriat-2026",
+        title: "Initiation en Entrepreneuriat",
+        description: "Discover the key steps of starting a business and learn how to turn an idea into a concrete project.",
+        date: "November 11, 2026",
+        image: "/assets/events/2026-2027/entrepreneuriat/thumb.webp",
+        category: "Workshop",
+        type: "workshop",
+        location: "Amphi EMSI Targa",
+        isPast: true,
+        year: "2026/2027",
+        detailedDescription: "A training session introducing students to the fundamentals of entrepreneurship. Participants discovered the key steps of creating a business, developed their entrepreneurial mindset and learned how to turn an idea into a concrete project, from the preliminary study and funding to marketing strategy and financial management.",
+        speakers: [
+            {
+                name: "Dr. Inass BOUBEKRI",
+                role: "Doctor in Economics and Management - Professor - Business Consultant"
+            }
+        ],
+        objectives: [
+            "Discover the key steps of creating a business",
+            "Develop an entrepreneurial mindset",
+            "Learn how to turn an idea into a concrete project",
+            "Understand funding, marketing strategy and financial management basics"
+        ],
+        media: [
+            { type: "image", url: "/assets/events/2026-2027/entrepreneuriat/thumb.webp" },
+            { type: "image", url: "/assets/events/2026-2027/entrepreneuriat/1.webp" },
+            { type: "image", url: "/assets/events/2026-2027/entrepreneuriat/2.webp" },
+        ]
+    },
 
     /* Past Events - 2025/2026 */
     {
